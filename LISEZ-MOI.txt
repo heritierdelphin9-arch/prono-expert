@@ -1,0 +1,25 @@
+PRONO EXPERT - PACK DE CORRECTION
+
+Contenu :
+- index.html : affiche les rapports du jour au lieu des exemples fictifs.
+- netlify/functions/generate-daily-ai.mjs : récupère les matchs API-Football, demande une analyse à OpenAI et enregistre le rapport dans Supabase.
+- netlify/functions/get-daily-ai.mjs : lit le rapport du jour dans Supabase.
+- netlify.toml : indique à Netlify où se trouvent les fonctions.
+- ai_reports.sql : schéma SQL fourni, inchangé.
+
+IMPORTANT : cette version connecte l'API-Football (football uniquement). Elle ne récupère pas automatiquement basketball, tennis, volleyball ou hockey. Il faudra des fournisseurs/API distincts pour ces sports.
+
+VARIABLES NETLIFY À CONFIGURER :
+SPORTS_DATA_URL = https://v3.football.api-sports.io/fixtures
+SPORTS_DATA_API_KEY = clé API-Sports (secrète)
+OPENAI_API_KEY = clé OpenAI (secrète)
+OPENAI_MODEL = gpt-4.1-mini (facultatif)
+SUPABASE_URL = URL du projet Supabase
+SUPABASE_ANON_KEY = clé anon/public Supabase
+SUPABASE_SERVICE_ROLE_KEY = clé service_role Supabase (secrète)
+
+Le fichier ai_reports.sql doit être exécuté dans Supabase SQL Editor si la table n'existe pas déjà.
+Les deux fonctions doivent être dans netlify/functions/ et netlify.toml à la racine du dépôt.
+Le générateur est planifié à 05:00 UTC (06:00 au Bénin). Le premier rapport sera disponible après son exécution. Il faut vérifier les logs Netlify pour confirmer son succès.
+
+Sécurité : ne jamais mettre les clés secrètes dans index.html ni les envoyer dans une conversation.
