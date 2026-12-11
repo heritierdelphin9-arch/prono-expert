@@ -1,8 +1,6 @@
-const headers = (key) => ({
-  apikey: key,
-  Authorization: `Bearer ${key}`,
-  "Content-Type": "application/json",
-});
+headers: {
+  "x-apisports-key": SPORTS_DATA_API_KEY
+},
 
 export default async () => {
   const {
@@ -23,7 +21,7 @@ export default async () => {
   });
   if (!sportsResponse.ok) throw new Error(`Sports provider error: ${sportsResponse.status}`);
   const sportsJson = await sportsResponse.json();
-  const fixtures = Array.isArray(sportsJson) ? sportsJson : sportsJson.fixtures;
+  const fixtures = Array.isArray(sportsJson.response) ? sportsJson.response : [];
   if (!Array.isArray(fixtures)) throw new Error("SPORTS_DATA_URL must return an array or { fixtures: [...] }");
 
   const prompt = [
